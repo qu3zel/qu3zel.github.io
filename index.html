@@ -3,31 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rime — Native Windows 10/11 Desktop Weather &amp; Focus Sanctuary</title>
-  <meta name="description" content="Official home of Rime by qu3zel — a ~1.05 MB native C++17 DirectComposition Windows 10/11 desktop weather overlay with 10 atmospheres, 8 pixel-art dioramas, 6-channel WASAPI soundscapes, and Zen Focus." />
+  <title>qu3zel — Native Windows C++17 Tools &amp; Open-Source Software</title>
+  <meta name="description" content="Open-source zero-dependency native Windows 10/11 tools written in pure C++17, Win32, Direct2D, DirectComposition, and WASAPI by qu3zel — including RIME, redstonesp, MoriaS, Obelisk, ECHO, LATCH, and VEIL." />
   <meta name="author" content="qu3zel" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0b0e15" />
   <link rel="canonical" href="https://qu3zel.github.io/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Rime" />
+  <meta property="og:site_name" content="qu3zel" />
   <meta property="og:url" content="https://qu3zel.github.io/" />
-  <meta property="og:title" content="Rime — Native Windows 10/11 Desktop Weather &amp; Focus Sanctuary" />
-  <meta property="og:description" content="Free ~1.05 MB pure C++17 DirectComposition desktop weather overlay with 10 atmospheres, 8 pixel-art dioramas, and zero-asset WASAPI ambient synth." />
+  <meta property="og:title" content="qu3zel — Native Windows C++17 Tools" />
+  <meta property="og:description" content="Zero-dependency Win32, Direct2D, DirectComposition, and WASAPI utilities built for speed and tiny footprints." />
   <meta property="og:image" content="https://qu3zel.github.io/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Rime — Native Windows 10/11 Desktop Weather &amp; Focus Sanctuary" />
-  <meta name="twitter:description" content="Free ~1.05 MB native Windows 10/11 desktop weather overlay, pixel-art dioramas &amp; WASAPI soundscapes." />
+  <meta name="twitter:title" content="qu3zel — Native Windows C++17 Tools" />
+  <meta name="twitter:description" content="Zero-dependency Win32, Direct2D, DirectComposition, and WASAPI utilities by qu3zel." />
   <meta name="twitter:image" content="https://qu3zel.github.io/og-preview.png" />
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Rime",
-      "alternateName": ["Rime Desktop Weather", "qu3zel"],
-      "url": "https://qu3zel.github.io/"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "qu3zel",
+          "alternateName": ["qu3zel Projects", "qu3zel.github.io"],
+          "url": "https://qu3zel.github.io/"
+        },
+        {
+          "@type": "Person",
+          "name": "qu3zel",
+          "url": "https://qu3zel.github.io/",
+          "sameAs": [
+            "https://github.com/qu3zel"
+          ]
+        }
+      ]
     }
   </script>
 
@@ -46,42 +58,39 @@
   <style>
     :root {
       --bg: #0b0e15;
-      --surface: rgba(16, 22, 34, 0.82);
-      --border: rgba(125, 211, 252, 0.14);
+      --surface: rgba(16, 21, 32, 0.78);
+      --surface-hover: rgba(22, 29, 44, 0.92);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(125, 211, 252, 0.32);
       --text: #eef3fb;
-      --muted: #93a3ba;
+      --muted: #94a3b8;
+      --dim: #64748b;
       --ice: #7dd3fc;
-      --ice-strong: #bae6fd;
+      --redstone: #f87171;
+      --mithril: #c4b5fd;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      min-height: 100%;
-      background: radial-gradient(ellipse 80% 55% at 50% 0%, #132036 0%, var(--bg) 68%);
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse 80% 45% at 50% 0%, #141c2d 0%, var(--bg) 62%);
       color: var(--text);
       font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
     }
-    body {
-      display: grid;
-      place-items: center;
-      padding: 32px 20px;
-    }
-    .card {
+    .wrap {
       width: 100%;
-      max-width: 720px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .top {
+    header {
+      padding: 24px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
     }
     .brand {
       display: inline-flex;
@@ -90,134 +99,375 @@
       text-decoration: none;
       color: var(--text);
       font-weight: 600;
-      font-size: 18px;
+      font-size: 16px;
       letter-spacing: -0.02em;
     }
     .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid rgba(125, 211, 252, 0.25);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(125, 211, 252, 0.22);
     }
-    .tag {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 64px 0 44px;
+    }
+    .eyebrow {
       font-family: "JetBrains Mono", monospace;
       font-size: 12px;
       color: var(--ice);
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(125, 211, 252, 0.08);
-      border: 1px solid rgba(125, 211, 252, 0.2);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
     h1 {
-      font-size: clamp(26px, 4vw, 34px);
+      font-size: clamp(32px, 5vw, 46px);
       font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 12px;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      max-width: 680px;
     }
-    p {
+    .lead {
+      font-size: 16px;
       color: var(--muted);
-      font-size: 15px;
-      line-height: 1.6;
-      margin-bottom: 22px;
+      max-width: 600px;
     }
-    .preview {
-      display: block;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(125, 211, 252, 0.14);
-      margin-bottom: 24px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+
+    section {
+      padding: 28px 0 36px;
     }
-    .preview:hover {
-      border-color: rgba(125, 211, 252, 0.35);
-      transform: translateY(-1px);
-    }
-    .preview img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .actions {
+    .sec-head {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-    }
-    .btn-primary {
-      background: var(--ice);
-      color: #07101d;
-      font-weight: 600;
-    }
-    .btn-primary:hover {
-      background: var(--ice-strong);
-      transform: translateY(-1px);
-    }
-    .btn-ghost {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(125, 211, 252, 0.28);
-    }
-    .foot {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      display: flex;
+      align-items: baseline;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 13px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .count {
       font-family: "JetBrains Mono", monospace;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--dim);
     }
-    .foot a { color: var(--ice); text-decoration: none; }
-    .foot a:hover { text-decoration: underline; }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .stack {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--dim);
+      margin-top: 12px;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .link-primary {
+      background: rgba(125, 211, 252, 0.12);
+      color: #bae6fd;
+      border: 1px solid rgba(125, 211, 252, 0.25);
+    }
+    .link-primary:hover {
+      background: rgba(125, 211, 252, 0.2);
+      color: #ffffff;
+    }
+    .link-subtle {
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+    .link-subtle:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .util-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .util {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: rgba(16, 21, 32, 0.54);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .util:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+    .util-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .util-name {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .util-arrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--ice);
+    }
+    .util p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding: 24px 0 40px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--dim);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ice); }
+
+    @media (max-width: 820px) {
+      .featured-grid { grid-template-columns: 1fr; }
+      .util-grid { grid-template-columns: 1fr; }
+      .hero { padding: 44px 0 28px; }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="top">
-      <a class="brand" href="https://qu3zel.github.io/RIME/">
-        <img src="/favicon-96x96.png" alt="Rime" width="32" height="32" />
-        <span>Rime</span>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://qu3zel.github.io/">
+        <img src="/favicon-96x96.png" alt="qu3zel" width="28" height="28" />
+        <span>qu3zel</span>
       </a>
-      <span class="tag">v1.4.2 · ~1.05 MB · C++17</span>
-    </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#sites">Web Apps</a>
+        <a href="#utilities">Utilities</a>
+        <a href="https://github.com/qu3zel">GitHub &nearr;</a>
+      </nav>
+    </header>
 
-    <h1>Rime Desktop Weather</h1>
-    <p>
-      Ultra-lightweight native Windows 10/11 DirectComposition desktop weather overlay with falling snow on window edges, 10 atmospheres, 8 interactive pixel-art dioramas, a zero-asset 6-channel WASAPI ambient synth, and Zen Focus Pomodoro.
-    </p>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">C++17 · Win32 · Direct2D · DirectComposition · WASAPI</div>
+        <h1>Native Windows tools built for speed and tiny footprints.</h1>
+        <p class="lead">
+          Zero-dependency desktop software and utilities by qu3zel — single-binary executables crafted directly against native Windows APIs.
+        </p>
+      </section>
 
-    <a class="preview" href="https://qu3zel.github.io/RIME/" aria-label="Open Rime interactive demo and website">
-      <img src="/og-preview.png" alt="Rime Desktop Weather preview" width="1920" height="1080" />
-    </a>
+      <section id="sites">
+        <div class="sec-head">
+          <h2>Websites &amp; Interactive Pages</h2>
+          <span class="count">03</span>
+        </div>
+        <div class="featured-grid">
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="card-title"><span class="dot" style="background: var(--ice);"></span>RIME</div>
+                <span class="badge">~1.05 MB</span>
+              </div>
+              <p>Native Windows 10/11 desktop weather overlay with falling snow on window edges, 10 atmospheres, 8 pixel-art dioramas, 6-channel WASAPI synth, and Zen Focus.</p>
+              <div class="stack">C++17 · DirectComposition · WASAPI</div>
+            </div>
+            <div class="card-actions">
+              <a class="link-btn link-primary" href="https://qu3zel.github.io/RIME/">Live Site &rarr;</a>
+              <a class="link-btn link-subtle" href="https://github.com/qu3zel/RIME">GitHub</a>
+            </div>
+          </article>
 
-    <div class="actions">
-      <a class="btn btn-primary" href="https://qu3zel.github.io/RIME/">Open Website &amp; Live Demo &rarr;</a>
-      <a class="btn btn-ghost" href="https://github.com/qu3zel/RIME/releases/latest/download/Rime.exe">Download Rime.exe</a>
-      <a class="btn btn-ghost" href="https://github.com/qu3zel/RIME">GitHub Repository</a>
-    </div>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="card-title"><span class="dot" style="background: var(--redstone);"></span>redstonesp</div>
+                <span class="badge">~10 MB RAM</span>
+              </div>
+              <p>Lightweight native Win32 Minecraft server manager and control panel with live telemetry, console streaming, and automated backups.</p>
+              <div class="stack">C++17 · Win32 · Zero Dependencies</div>
+            </div>
+            <div class="card-actions">
+              <a class="link-btn link-primary" href="https://qu3zel.github.io/redstonesp/">Live Site &rarr;</a>
+              <a class="link-btn link-subtle" href="https://github.com/qu3zel/redstonesp">GitHub</a>
+            </div>
+          </article>
 
-    <footer class="foot">
-      <span>MIT License · Pure Win32 / DirectComposition</span>
-      <span>by <a href="https://github.com/qu3zel">qu3zel</a></span>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="card-title"><span class="dot" style="background: var(--mithril);"></span>MoriaS</div>
+                <span class="badge">Tray App</span>
+              </div>
+              <p>Doors of Durin themed native Windows system-tray sleep timer crafted for quiet, distraction-free shutdown scheduling.</p>
+              <div class="stack">C++17 · Win32 · System Tray</div>
+            </div>
+            <div class="card-actions">
+              <a class="link-btn link-primary" href="https://qu3zel.github.io/MoriaS/">Live Site &rarr;</a>
+              <a class="link-btn link-subtle" href="https://github.com/qu3zel/MoriaS">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="utilities">
+        <div class="sec-head">
+          <h2>Native Windows Utilities</h2>
+          <span class="count">04</span>
+        </div>
+        <div class="util-grid">
+          <a class="util" href="https://github.com/qu3zel/Obelisk">
+            <div>
+              <div class="util-head">
+                <span class="util-name">Obelisk</span>
+                <span class="util-arrow">GitHub &nearr;</span>
+              </div>
+              <p>Dual-mode, single-EXE, zero-dependency native Windows Setup Builder &amp; Installer.</p>
+            </div>
+            <div class="stack">C++17 · Win32 · Direct2D</div>
+          </a>
+
+          <a class="util" href="https://github.com/qu3zel/ECHO">
+            <div>
+              <div class="util-head">
+                <span class="util-name">ECHO</span>
+                <span class="util-arrow">GitHub &nearr;</span>
+              </div>
+              <p>Native Windows Per-App Audio Mixer, Smart Auto-Ducker &amp; Mic Sentinel.</p>
+            </div>
+            <div class="stack">C++17 · WASAPI · Direct2D</div>
+          </a>
+
+          <a class="util" href="https://github.com/qu3zel/LATCH">
+            <div>
+              <div class="util-head">
+                <span class="util-name">LATCH</span>
+                <span class="util-arrow">GitHub &nearr;</span>
+              </div>
+              <p>Native Windows File Lock Inspector &amp; Unlocker powered by the Restart Manager API.</p>
+            </div>
+            <div class="stack">C++17 · Win32 · Direct2D · Restart Manager</div>
+          </a>
+
+          <a class="util" href="https://github.com/qu3zel/VEIL">
+            <div>
+              <div class="util-head">
+                <span class="util-name">VEIL</span>
+                <span class="util-arrow">GitHub &nearr;</span>
+              </div>
+              <p>Native zero-dependency Windows live screen share &amp; privacy veil.</p>
+            </div>
+            <div class="stack">C++17 · Direct2D · Privacy Overlay</div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>qu3zel · Open-source native Windows software</span>
+      <span><a href="https://github.com/qu3zel">github.com/qu3zel</a></span>
     </footer>
-  </main>
+  </div>
 </body>
 </html>

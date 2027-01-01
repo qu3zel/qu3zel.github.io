@@ -1,8 +1,8 @@
 {
-  "name": "Rime Desktop Weather",
-  "short_name": "Rime",
-  "description": "Ultra-lightweight native Windows 10/11 desktop weather, pixel-art diorama, WASAPI soundscape & Zen Focus overlay.",
-  "start_url": "/RIME/",
+  "name": "qu3zel",
+  "short_name": "qu3zel",
+  "description": "Native Windows C++17 tools and open-source utilities by qu3zel.",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0b0e15",
