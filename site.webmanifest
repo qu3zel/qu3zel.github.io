@@ -1,12 +1,12 @@
 {
-  "name": "qu3zel",
+  "name": "Rüzgar (@qu3zel)",
   "short_name": "qu3zel",
-  "description": "Native Windows C++17 tools and open-source utilities by qu3zel.",
+  "description": "Rüzgar (@qu3zel) — Software Development Student building lightweight, zero-bloat native Windows tools in C++.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0b0e15",
-  "theme_color": "#0b0e15",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
   "icons": [
     {
       "src": "https://qu3zel.github.io/favicon-192x192.png",

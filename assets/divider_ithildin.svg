@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="28" viewBox="0 0 820 28" fill="none" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="fadeL" x1="0" y1="14" x2="372" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#93c5fd" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="fadeR" x1="448" y1="14" x2="820" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.45"/>
+      <stop offset="30%" stop-color="#93c5fd" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hairline silver-ithildin rules -->
+  <rect x="0" y="13" width="372" height="1" fill="url(#fadeL)"/>
+  <rect x="448" y="13" width="372" height="1" fill="url(#fadeR)"/>
+
+  <!-- Flanking small pixel diamonds -->
+  <rect x="386" y="13" width="2" height="2" fill="#93c5fd" fill-opacity="0.55"/>
+  <rect x="432" y="13" width="2" height="2" fill="#93c5fd" fill-opacity="0.55"/>
+
+  <!-- Center 8-pointed pixel Star of Feanor (crisp 2px pixel blocks) -->
+  <!-- Vertical rays -->
+  <rect x="409" y="4" width="2" height="20" fill="#93c5fd" fill-opacity="0.85"/>
+  <!-- Horizontal rays -->
+  <rect x="400" y="13" width="20" height="2" fill="#93c5fd" fill-opacity="0.85"/>
+  <!-- Diagonal pixel rays -->
+  <rect x="403" y="7" width="2" height="2" fill="#93c5fd" fill-opacity="0.55"/>
+  <rect x="405" y="9" width="2" height="2" fill="#93c5fd" fill-opacity="0.75"/>
+  <rect x="415" y="7" width="2" height="2" fill="#93c5fd" fill-opacity="0.55"/>
+  <rect x="413" y="9" width="2" height="2" fill="#93c5fd" fill-opacity="0.75"/>
+  <rect x="403" y="19" width="2" height="2" fill="#93c5fd" fill-opacity="0.55"/>
+  <rect x="405" y="17" width="2" height="2" fill="#93c5fd" fill-opacity="0.75"/>
+  <rect x="415" y="19" width="2" height="2" fill="#93c5fd" fill-opacity="0.55"/>
+  <rect x="413" y="17" width="2" height="2" fill="#93c5fd" fill-opacity="0.75"/>
+  <!-- Core starlight pixel -->
+  <rect x="408" y="12" width="4" height="4" fill="#dbeafe"/>
+</svg>
