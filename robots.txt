@@ -1,0 +1,5 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://qu3zel.github.io/sitemap.xml
+Sitemap: https://qu3zel.github.io/RIME/sitemap.xml

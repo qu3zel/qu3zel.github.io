@@ -1,0 +1,223 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rime — Native Windows 10/11 Desktop Weather &amp; Focus Sanctuary</title>
+  <meta name="description" content="Official home of Rime by qu3zel — a ~1.05 MB native C++17 DirectComposition Windows 10/11 desktop weather overlay with 10 atmospheres, 8 pixel-art dioramas, 6-channel WASAPI soundscapes, and Zen Focus." />
+  <meta name="author" content="qu3zel" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#0b0e15" />
+  <link rel="canonical" href="https://qu3zel.github.io/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rime" />
+  <meta property="og:url" content="https://qu3zel.github.io/" />
+  <meta property="og:title" content="Rime — Native Windows 10/11 Desktop Weather &amp; Focus Sanctuary" />
+  <meta property="og:description" content="Free ~1.05 MB pure C++17 DirectComposition desktop weather overlay with 10 atmospheres, 8 pixel-art dioramas, and zero-asset WASAPI ambient synth." />
+  <meta property="og:image" content="https://qu3zel.github.io/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rime — Native Windows 10/11 Desktop Weather &amp; Focus Sanctuary" />
+  <meta name="twitter:description" content="Free ~1.05 MB native Windows 10/11 desktop weather overlay, pixel-art dioramas &amp; WASAPI soundscapes." />
+  <meta name="twitter:image" content="https://qu3zel.github.io/og-preview.png" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Rime",
+      "alternateName": ["Rime Desktop Weather", "qu3zel"],
+      "url": "https://qu3zel.github.io/"
+    }
+  </script>
+
+  <link rel="icon" href="https://qu3zel.github.io/favicon.ico" sizes="any" />
+  <link rel="shortcut icon" href="https://qu3zel.github.io/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://qu3zel.github.io/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://qu3zel.github.io/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://qu3zel.github.io/favicon-192x192.png" />
+  <link rel="icon" type="image/svg+xml" href="https://qu3zel.github.io/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://qu3zel.github.io/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e15;
+      --surface: rgba(16, 22, 34, 0.82);
+      --border: rgba(125, 211, 252, 0.14);
+      --text: #eef3fb;
+      --muted: #93a3ba;
+      --ice: #7dd3fc;
+      --ice-strong: #bae6fd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(ellipse 80% 55% at 50% 0%, #132036 0%, var(--bg) 68%);
+      color: var(--text);
+      font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(125, 211, 252, 0.25);
+    }
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--ice);
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(125, 211, 252, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+    .preview {
+      display: block;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(125, 211, 252, 0.14);
+      margin-bottom: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .preview:hover {
+      border-color: rgba(125, 211, 252, 0.35);
+      transform: translateY(-1px);
+    }
+    .preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--ice);
+      color: #07101d;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--ice-strong);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(125, 211, 252, 0.28);
+    }
+    .foot {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .foot a { color: var(--ice); text-decoration: none; }
+    .foot a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <a class="brand" href="https://qu3zel.github.io/RIME/">
+        <img src="/favicon-96x96.png" alt="Rime" width="32" height="32" />
+        <span>Rime</span>
+      </a>
+      <span class="tag">v1.4.2 · ~1.05 MB · C++17</span>
+    </div>
+
+    <h1>Rime Desktop Weather</h1>
+    <p>
+      Ultra-lightweight native Windows 10/11 DirectComposition desktop weather overlay with falling snow on window edges, 10 atmospheres, 8 interactive pixel-art dioramas, a zero-asset 6-channel WASAPI ambient synth, and Zen Focus Pomodoro.
+    </p>
+
+    <a class="preview" href="https://qu3zel.github.io/RIME/" aria-label="Open Rime interactive demo and website">
+      <img src="/og-preview.png" alt="Rime Desktop Weather preview" width="1920" height="1080" />
+    </a>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://qu3zel.github.io/RIME/">Open Website &amp; Live Demo &rarr;</a>
+      <a class="btn btn-ghost" href="https://github.com/qu3zel/RIME/releases/latest/download/Rime.exe">Download Rime.exe</a>
+      <a class="btn btn-ghost" href="https://github.com/qu3zel/RIME">GitHub Repository</a>
+    </div>
+
+    <footer class="foot">
+      <span>MIT License · Pure Win32 / DirectComposition</span>
+      <span>by <a href="https://github.com/qu3zel">qu3zel</a></span>
+    </footer>
+  </main>
+</body>
+</html>
