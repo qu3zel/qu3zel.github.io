@@ -558,6 +558,21 @@
       justify-content: space-between;
       gap: 14px;
     }
+    .svg-card-link {
+      display: block;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid transparent;
+      transition: border-color 180ms var(--ease);
+    }
+    .svg-card-link:hover {
+      border-color: var(--border-hover);
+    }
+    .svg-card-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
     .proj-footer {
       padding-top: 12px;
       border-top: 1px solid var(--border-soft);
@@ -758,12 +773,12 @@
         </div>
 
         <div class="contact-row">
-          <a class="stone-btn" href="mailto:cocruzgar@gmail.com">
+          <a class="stone-btn" id="contactEmailLink" href="mailto:cocruzgar@gmail.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2"/>
               <path d="M3 7l9 6 9-6"/>
             </svg>
-            <span>cocruzgar@gmail.com</span>
+            <span id="contactEmailText">cocruzgar@gmail.com</span>
           </a>
           <button class="stone-btn" type="button" id="copyEmailBtn" aria-label="Copy email address">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -792,7 +807,7 @@
           <span class="sec-meta">profile.yaml</span>
         </div>
         <div class="yaml-card">
-          <div class="yaml-grid">
+          <div class="yaml-grid" id="yamlGrid">
             <span class="yk">name:</span><span class="yv">Rüzgar</span>
             <span class="yk">handle:</span><span class="ys">"@qu3zel"</span>
             <span class="yk">role:</span><span class="yv">First year of Software Development · Bulent Ecevit University</span>
@@ -800,7 +815,7 @@
             <span class="yk">focus:</span><span class="yv">Win32 API, Direct2D / DirectComposition, Native Windows Utilities</span>
           </div>
         </div>
-        <p class="about-copy">
+        <p class="about-copy" id="aboutCopy">
           First-year Software Development student at <strong>Bulent Ecevit University</strong>, building lightweight, zero-bloat native Windows tools in <strong>C++</strong>.
         </p>
       </section>
@@ -813,9 +828,9 @@
       <section id="stack">
         <div class="sec-head">
           <h2>Stack</h2>
-          <span class="sec-meta">8 tools</span>
+          <span class="sec-meta" id="stackCount">8 tools</span>
         </div>
-        <div class="stack-grid">
+        <div class="stack-grid" id="stackGrid">
           <span class="stack-chip"><span class="stack-dot" aria-hidden="true"></span>C++17</span>
           <span class="stack-chip"><span class="stack-dot" aria-hidden="true"></span>Python</span>
           <span class="stack-chip"><span class="stack-dot" aria-hidden="true"></span>Win32 API</span>
@@ -835,7 +850,7 @@
       <section id="projects">
         <div class="sec-head">
           <h2>Featured Projects</h2>
-          <span class="sec-meta">7 repositories</span>
+          <span class="sec-meta" id="projectCount">7 repositories</span>
         </div>
 
         <!-- RIME Flagship -->
@@ -892,7 +907,7 @@
         </article>
 
         <!-- 6 Project Cards Grid -->
-        <div class="project-grid">
+        <div class="project-grid" id="projectGrid">
           <!-- redstonesp -->
           <article class="stone-card proj-card">
             <span class="tick-tl" aria-hidden="true"></span>
@@ -1122,7 +1137,7 @@
           </article>
         </div>
 
-        <div class="live-strip" aria-label="Live websites">
+        <div class="live-strip" id="liveStrip" aria-label="Live websites">
           <a class="live-pill" href="https://qu3zel.github.io/RIME/"><span>Live Site</span> RIME</a>
           <a class="live-pill" href="https://qu3zel.github.io/redstonesp/"><span>Live Demo</span> redstonesp</a>
           <a class="live-pill" href="https://qu3zel.github.io/MoriaS/"><span>Live Site</span> MoriaS</a>
@@ -1181,11 +1196,13 @@
 
   <script>
     (function () {
+      var PROFILE_RAW = "https://raw.githubusercontent.com/qu3zel/qu3zel/main";
       var lines = [
         "Greetings, I'm Rüzgar — how about a round of Gwent?",
         "I was a software dev like you, then I took an arrow in the knee.",
         "Speak, friend, and enter."
       ];
+      var currentEmail = "cocruzgar@gmail.com";
       var textEl = document.getElementById("typingText");
       var caretEl = document.getElementById("typingCaret");
       var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1201,6 +1218,7 @@
         }, 540);
 
         function step() {
+          if (lineIdx >= lines.length) lineIdx = 0;
           var current = lines[lineIdx];
           if (pauseTicks > 0) {
             pauseTicks--;
@@ -1236,7 +1254,7 @@
       if (copyBtn && copyLabel) {
         copyBtn.addEventListener("click", function () {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText("cocruzgar@gmail.com").then(function () {
+            navigator.clipboard.writeText(currentEmail).then(function () {
               copyLabel.textContent = "Copied";
               setTimeout(function () { copyLabel.textContent = "Copy"; }, 1600);
             });
@@ -1254,6 +1272,184 @@
         });
       }
 
+      // Render simple **bold** markdown safely into DOM nodes (zero innerHTML)
+      function renderBoldMarkdown(el, text) {
+        el.textContent = "";
+        var parts = text.split(/(\*\*[^*]+\*\*)/g);
+        for (var i = 0; i < parts.length; i++) {
+          var part = parts[i];
+          if (!part) continue;
+          if (part.slice(0, 2) === "**" && part.slice(-2) === "**" && part.length > 4) {
+            var strong = document.createElement("strong");
+            strong.textContent = part.slice(2, -2);
+            el.appendChild(strong);
+          } else {
+            el.appendChild(document.createTextNode(part));
+          }
+        }
+      }
+
+      // Live auto-sync from qu3zel/qu3zel/main/README.md (single source of truth)
+      fetch(PROFILE_RAW + "/README.md", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .then(function (md) {
+          if (!md) return;
+
+          // 1. Typing lines
+          var typingMatch = md.match(/readme-typing-svg\.demolab\.com\?[^"\s]*lines=([^"&\s]+)/i);
+          if (typingMatch && typingMatch[1]) {
+            var parsedLines = typingMatch[1].split(";").map(function (s) {
+              try { return decodeURIComponent(s.replace(/\+/g, " ")); } catch (e) { return s; }
+            }).filter(Boolean);
+            if (parsedLines.length > 0) {
+              lines = parsedLines;
+              if (reduceMotion && textEl) textEl.textContent = lines[0];
+            }
+          }
+
+          // 2. Contact email
+          var mailMatch = md.match(/href="mailto:([^"]+)"/i);
+          if (mailMatch && mailMatch[1]) {
+            currentEmail = mailMatch[1].trim();
+            var mailLink = document.getElementById("contactEmailLink");
+            var mailText = document.getElementById("contactEmailText");
+            if (mailLink) mailLink.href = "mailto:" + currentEmail;
+            if (mailText) mailText.textContent = currentEmail;
+          }
+
+          // 3. About YAML block + Bio paragraph
+          var aboutSec = md.match(/###\s+About\s+([\s\S]*?)(?=\n###\s+|\n<p align="center">\s*<img src="assets\/divider_ithildin)/i);
+          if (aboutSec && aboutSec[1]) {
+            var aboutBody = aboutSec[1];
+            var yamlMatch = aboutBody.match(/```yaml\s*([\s\S]*?)```/i);
+            if (yamlMatch && yamlMatch[1]) {
+              var yamlGrid = document.getElementById("yamlGrid");
+              var rows = yamlMatch[1].trim().split(/\r?\n/).map(function (line) {
+                var idx = line.indexOf(":");
+                if (idx <= 0) return null;
+                return { k: line.slice(0, idx).trim(), v: line.slice(idx + 1).trim() };
+              }).filter(Boolean);
+              if (yamlGrid && rows.length > 0) {
+                yamlGrid.textContent = "";
+                rows.forEach(function (row) {
+                  var kSpan = document.createElement("span");
+                  kSpan.className = "yk";
+                  kSpan.textContent = row.k + ":";
+                  var vSpan = document.createElement("span");
+                  vSpan.className = /^["']/.test(row.v) ? "ys" : "yv";
+                  vSpan.textContent = row.v;
+                  yamlGrid.appendChild(kSpan);
+                  yamlGrid.appendChild(vSpan);
+                });
+              }
+            }
+            var afterYaml = aboutBody.replace(/```yaml[\s\S]*?```/i, "").trim();
+            var bioLine = afterYaml.split(/\r?\n/).map(function (l) { return l.trim(); }).find(function (l) {
+              return l && !l.startsWith("<");
+            });
+            var bioEl = document.getElementById("aboutCopy");
+            if (bioEl && bioLine) renderBoldMarkdown(bioEl, bioLine);
+          }
+
+          // 4. Stack chips
+          var stackSec = md.match(/###\s+Stack\s+([\s\S]*?)(?=\n###\s+|\n<p align="center">\s*<img src="assets\/divider_ithildin)/i);
+          if (stackSec && stackSec[1]) {
+            var badges = [];
+            var badgeRe = /img\.shields\.io\/badge\/([^-/?#"]+)-/gi;
+            var bm;
+            while ((bm = badgeRe.exec(stackSec[1])) !== null) {
+              try {
+                var label = decodeURIComponent(bm[1]).replace(/_/g, " ");
+                if (label && badges.indexOf(label) === -1) badges.push(label);
+              } catch (e) {}
+            }
+            var stackGrid = document.getElementById("stackGrid");
+            var stackCount = document.getElementById("stackCount");
+            if (stackGrid && badges.length > 0) {
+              stackGrid.textContent = "";
+              badges.forEach(function (name) {
+                var chip = document.createElement("span");
+                chip.className = "stack-chip";
+                var dot = document.createElement("span");
+                dot.className = "stack-dot";
+                dot.setAttribute("aria-hidden", "true");
+                chip.appendChild(dot);
+                chip.appendChild(document.createTextNode(name));
+                stackGrid.appendChild(chip);
+              });
+              if (stackCount) stackCount.textContent = badges.length + " tools";
+            }
+          }
+
+          // 5. Featured Projects (detect any newly added card_*.svg + sync Live Site pills)
+          var projSec = md.match(/###\s+Featured Projects\s+([\s\S]*?)(?=\n###\s+|\n<p align="center">\s*<img src="assets\/divider_ithildin)/i);
+          if (projSec && projSec[1]) {
+            var existingSlugs = { rime: 1, redstonesp: 1, obelisk: 1, morias: 1, veil: 1, latch: 1, echo: 1 };
+            var cardRe = /<a\s+href="(https:\/\/github\.com\/qu3zel\/([^"]+))"[^>]*>[\s\S]*?<img\s+src="(assets\/card_[^"]+)"\s+alt="([^"]*)"/gi;
+            var cm;
+            var totalCards = 0;
+            var gridEl = document.getElementById("projectGrid");
+            while ((cm = cardRe.exec(projSec[1])) !== null) {
+              totalCards++;
+              var repoUrl = cm[1];
+              var slug = cm[2].toLowerCase();
+              var svgPath = cm[3];
+              var altText = cm[4] || cm[2];
+              if (!existingSlugs[slug] && gridEl) {
+                existingSlugs[slug] = 1;
+                var link = document.createElement("a");
+                link.className = "svg-card-link";
+                link.href = repoUrl;
+                link.rel = "noopener";
+                var img = document.createElement("img");
+                img.src = PROFILE_RAW + "/" + svgPath;
+                img.alt = altText;
+                img.loading = "lazy";
+                link.appendChild(img);
+                gridEl.appendChild(link);
+              }
+            }
+            var countEl = document.getElementById("projectCount");
+            if (countEl && totalCards > 0) countEl.textContent = totalCards + " repositories";
+
+            // Sync Live Site / Live Demo strip
+            var liveRe = /<a\s+href="(https:\/\/qu3zel\.github\.io\/[^"]+)"[^>]*>[\s\S]*?img\.shields\.io\/badge\/([^-"]+)-([^-"]+)-/gi;
+            var lm;
+            var liveItems = [];
+            while ((lm = liveRe.exec(projSec[1])) !== null) {
+              try {
+                liveItems.push({
+                  href: lm[1],
+                  prefix: decodeURIComponent(lm[2]).replace(/_/g, " "),
+                  name: decodeURIComponent(lm[3]).replace(/_/g, " ")
+                });
+              } catch (e) {}
+            }
+            var liveStrip = document.getElementById("liveStrip");
+            if (liveStrip && liveItems.length > 0) {
+              liveStrip.textContent = "";
+              liveItems.forEach(function (item) {
+                var a = document.createElement("a");
+                a.className = "live-pill";
+                a.href = item.href;
+                var sp = document.createElement("span");
+                sp.textContent = item.prefix;
+                a.appendChild(sp);
+                a.appendChild(document.createTextNode(" " + item.name));
+                liveStrip.appendChild(a);
+              });
+            }
+          }
+
+          // 6. Closing inscription
+          var mellonMatch = md.match(/<sub>\s*<code>([^<]+)<\/code>\s*<\/sub>/i);
+          if (mellonMatch && mellonMatch[1] && mellonBtn) {
+            mellonBtn.textContent = mellonMatch[1].trim();
+          }
+        })
+        .catch(function () {});
+
+      // Live GitHub stats refresh (non-blocking, keeps static fallback on rate-limit)
       Promise.all([
         fetch("https://api.github.com/users/qu3zel").then(function (r) { return r.ok ? r.json() : null; }),
         fetch("https://api.github.com/users/qu3zel/repos?per_page=100").then(function (r) { return r.ok ? r.json() : null; })
